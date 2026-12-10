@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پیگیری زنده سفارش — آشپزخانه تنور</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="083c24f4ff7355d8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#9A3412',
+        'primary-soft': '#FFF7ED',
+        'on-primary-soft': '#9A3412',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-canvas': '#FAF7F2',
+        'surface-subtle': '#F8FAFC',
+        'on-surface-muted': '#475569',
+        'on-surface-subtle': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-soft': '#DCFCE7',
+        'on-success-soft': '#166534',
+        'warning': '#B45309',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FEE2E2',
+        'on-error-soft': '#991B1B',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Shared 68px Restaurant Header Shell -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant h-[68px]">
+    <div class="max-w-[1440px] mx-auto h-full px-gutter-xl flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <a href="../menu-home/MenuHome.html" class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-sm bg-primary flex items-center justify-center text-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3C7.5 3 4 6.5 4 11C4 15.8 8.2 19.8 12 21C15.8 19.8 20 15.8 20 11C20 6.5 16.5 3 12 3Z" stroke="currentColor" stroke-width="1.8"></path>
+              <path d="M12 7V15M9 10.5C10.5 12 13.5 12 15 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface whitespace-nowrap" data-design-text-token="title-lg">آشپزخانه تنور</span>
+        </a>
+        <span role="status" class="hidden xl:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-soft text-on-success-soft font-label text-label-sm whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm">سفارش ثبت و تایید شد</span>
+        </span>
+      </div>
+
+      <nav aria-label="مسیر بازگشت" class="flex items-center gap-gutter-md">
+        <a href="../menu-home/MenuHome.html" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-sm bg-surface-subtle border border-outline-variant text-on-surface hover:border-primary hover:text-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">restaurant_menu</span>
+          <span data-design-text-token="label-md">بازگشت به منوی اصلی</span>
+        </a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-gutter-sm text-label-sm text-on-surface-muted tabular-nums">
+        <span class="material-symbols-outlined text-primary text-base" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="label-sm">شماره پیگیری: ۸۴۲۹۱</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Tracking Workspace -->
+  <div class="max-w-[1440px] w-full mx-auto px-gutter-xl py-gutter-xl flex-1 flex flex-col lg:flex-row items-start gap-gutter-xl">
+
+    <!-- Right Column: Live Status Timeline + Route Map + Courier -->
+    <main class="flex-1 min-w-0 w-full flex flex-col gap-gutter-lg">
+
+      <!-- Confirmation & ETA Banner -->
+      <section class="bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-start gap-gutter-md">
+          <span class="w-12 h-12 rounded-md bg-success-soft text-success flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">check_circle</span>
+          </span>
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">سفارش شما در حال آماده‌سازی است</h1>
+              <span class="px-gutter-md py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm tabular-nums" data-design-text-token="label-sm">سفارش #۸۴۲۹۱</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              آشپزخانه تنور سفارش شما را تایید کرد. کباب‌ها هم‌اکنون روی آتش ذغال در حال پخت هستند.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg shrink-0 bg-surface-subtle border border-outline-variant rounded-md px-gutter-lg py-gutter-md">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">زمان تقریبی تحویل</span>
+            <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">۲۸ تا ۳۵ دقیقه</span>
+          </div>
+          <div class="w-px h-9 bg-outline-variant"></div>
+          <div class="flex flex-col items-center">
+            <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">کد تحویل پیک</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">۴۸۱۲</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-Step Live Progress Bar -->
+      <section class="bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">وضعیت لحظه‌ای آماده‌سازی و ارسال</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-gutter-md">
+          <!-- Step 1: Done -->
+          <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-sm bg-success-soft/40 border border-success/30">
+            <div class="flex items-center justify-between">
+              <span class="w-7 h-7 rounded-full bg-success text-on-success flex items-center justify-center">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">done</span>
+              </span>
+              <span class="font-label text-label-sm text-on-success-soft tabular-nums" data-design-text-token="label-sm">۱۲:۰۴</span>
+            </div>
+            <span class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">تایید آشپزخانه</span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">قبض سفارش ثبت و بررسی شد</span>
+          </div>
+
+          <!-- Step 2: Active -->
+          <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-sm bg-primary-soft/50 border border-primary">
+            <div class="flex items-center justify-between">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">skillet</span>
+              </span>
+              <span class="font-label text-label-sm text-on-primary-soft" data-design-text-token="label-sm">در حال انجام</span>
+            </div>
+            <span class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">پخت و بسته‌بندی گرم</span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">پخت تازه در باکس سه‌لایه</span>
+          </div>
+
+          <!-- Step 3: Upcoming -->
+          <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-sm bg-surface-subtle border border-outline-variant">
+            <div class="flex items-center justify-between">
+              <span class="w-7 h-7 rounded-full bg-surface border border-outline text-on-surface-muted flex items-center justify-center">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">two_wheeler</span>
+              </span>
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">~ ۱۲:۲۲</span>
+            </div>
+            <span class="font-title text-label-lg text-on-surface-muted" data-design-text-token="label-lg">تحویل به پیک تنور</span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">ارسال مستقیم بدون توقف</span>
+          </div>
+
+          <!-- Step 4: Upcoming -->
+          <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-sm bg-surface-subtle border border-outline-variant">
+            <div class="flex items-center justify-between">
+              <span class="w-7 h-7 rounded-full bg-surface border border-outline text-on-surface-muted flex items-center justify-center">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">home_pin</span>
+              </span>
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">~ ۱۲:۳۶</span>
+            </div>
+            <span class="font-title text-label-lg text-on-surface-muted" data-design-text-token="label-lg">تحویل درب منزل</span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">تایید با کد ۴ رقمی ۴۸۱۲</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Route Map & Courier Card -->
+      <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+        <!-- Stylized Clean Route Map -->
+        <div class="md:col-span-7 bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface-subtle flex items-center justify-between">
+            <span class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">مسیر ارسال · شهرک شهدای ایرانیت</span>
+            <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">فاصله: ۲.۴ کیلومتر</span>
+          </div>
+          <div class="relative h-56 bg-surface-canvas overflow-hidden">
+            <svg viewBox="0 0 600 260" class="w-full h-full" role="img" aria-label="نقشه مسیر ارسال از آشپزخانه تنور تا شهرک شهدای ایرانیت">
+              <rect width="600" height="260" fill="#FAF7F2"></rect>
+              <!-- Clean Street Grid -->
+              <path d="M0 60 H600 M0 130 H600 M0 200 H600 M110 0 V260 M260 0 V260 M420 0 V260 M520 0 V260" stroke="#E2E8F0" stroke-width="6"></path>
+              <path d="M0 95 H600 M185 0 V260 M340 0 V260" stroke="#F1F5F9" stroke-width="3"></path>
+              <!-- Delivery Route -->
+              <path d="M470 70 H340 V130 H185 V185 H130" fill="none" stroke="#C2410C" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <!-- Kitchen Origin Marker -->
+              <circle cx="470" cy="70" r="14" fill="#0F172A"></circle>
+              <circle cx="470" cy="70" r="5" fill="#FFFFFF"></circle>
+              <!-- Destination Marker -->
+              <circle cx="130" cy="185" r="16" fill="#C2410C" fill-opacity="0.18"></circle>
+              <circle cx="130" cy="185" r="8" fill="#C2410C"></circle>
+              <circle cx="130" cy="185" r="3" fill="#FFFFFF"></circle>
+            </svg>
+            <!-- Map Labels -->
+            <div class="absolute top-3 right-3 px-gutter-md py-1 rounded-full bg-surface border border-outline-variant font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+              مبدا: آشپزخانه تنور
+            </div>
+            <div class="absolute bottom-3 left-3 px-gutter-md py-1 rounded-full bg-surface border border-primary/40 font-label text-label-sm text-primary" data-design-text-token="label-sm">
+              مقصد: خیابان بهارستان، پلاک ۱۴
+            </div>
+          </div>
+        </div>
+
+        <!-- Courier & Support Info -->
+        <div class="md:col-span-5 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">مشخصات پیک اختصاصی</h2>
+            <div class="flex items-center gap-gutter-md p-gutter-md rounded-sm bg-surface-subtle border border-outline-variant">
+              <span class="w-11 h-11 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center font-headline text-title-md shrink-0" data-design-text-token="title-md">س‌ک</span>
+              <div class="flex flex-col">
+                <span class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">سهراب کریمی</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">پیک اختصاصی تنور · امتیاز ۴.۹ ★</span>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+              سفارش با باکس عایق حرارتی حمل می‌شود. هنگام تحویل لطفاً کد چهار رقمی را به پیک اعلام فرمایید.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <button type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-sm bg-surface-subtle border border-outline-variant text-on-surface hover:border-primary hover:text-primary font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">call</span>
+              <span data-design-text-token="label-md">تماس با پیک</span>
+            </button>
+            <button type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-sm bg-surface-subtle border border-outline-variant text-on-surface hover:border-primary hover:text-primary font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="label-md">پشتیبانی</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Left Column: Order Receipt Summary -->
+    <aside aria-label="رسید سفارش" class="w-full lg:w-[360px] shrink-0 lg:sticky lg:top-[92px] bg-surface border border-outline-variant rounded-md flex flex-col overflow-hidden">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface-subtle flex items-center justify-between">
+        <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">جزئیات فاکتور</h2>
+        <span class="px-gutter-md py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm" data-design-text-token="label-sm">پرداخت‌شده</span>
+      </div>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-md divide-y divide-outline-variant">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">چلوکباب کوبیده زعفرانی (×۱)</span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">برنج ایرانی · سماق و ریحان جدا</span>
+          </div>
+          <span class="font-label text-label-md text-on-surface tabular-nums shrink-0" data-design-text-token="label-md">۴۸۵,۰۰۰ تومان</span>
+        </div>
+
+        <div class="flex items-start justify-between gap-gutter-sm pt-gutter-md">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">برگر ذغالی دوبل (×۲)</span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">بدون پیاز · سیب‌زمینی اضافه</span>
+          </div>
+          <span class="font-label text-label-md text-on-surface tabular-nums shrink-0" data-design-text-token="label-md">۷۹۰,۰۰۰ تومان</span>
+        </div>
+      </div>
+
+      <div class="p-gutter-lg bg-surface-subtle border-t border-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between text-body-sm text-on-surface-muted tabular-nums">
+          <span data-design-text-token="body-sm">جمع غذاها</span>
+          <span data-design-text-token="body-sm">۱,۲۷۵,۰۰۰ تومان</span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm text-on-surface-muted tabular-nums">
+          <span data-design-text-token="body-sm">بسته‌بندی و پیک</span>
+          <span data-design-text-token="body-sm">۴۵,۰۰۰ تومان</span>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant font-title text-title-md text-on-surface tabular-nums">
+          <span data-design-text-token="title-md">مبلغ پرداخت‌شده</span>
+          <span class="text-primary" data-design-text-token="title-md">۱,۳۲۰,۰۰۰ تومان</span>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+
+
+</body></html>

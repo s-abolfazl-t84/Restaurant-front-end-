@@ -1,0 +1,691 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آشپزخانه تنور — منو و سفارش آنلاین غذا</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="083c24f4ff7355d8===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#9A3412',
+        'primary-soft': '#FFF7ED',
+        'on-primary-soft': '#9A3412',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-canvas': '#FAF7F2',
+        'surface-subtle': '#F8FAFC',
+        'on-surface-muted': '#475569',
+        'on-surface-subtle': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-soft': '#DCFCE7',
+        'on-success-soft': '#166534',
+        'warning': '#B45309',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FEE2E2',
+        'on-error-soft': '#991B1B',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Vazirmatn"', 'sans-serif'],
+        'headline': ['"Vazirmatn"', 'sans-serif'],
+        'title': ['"Vazirmatn"', 'sans-serif'],
+        'body': ['"Vazirmatn"', 'sans-serif'],
+        'label': ['"Vazirmatn"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Restaurant Header & Delivery Mode Bar (68px height) -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant h-[68px]">
+    <div class="max-w-[1440px] mx-auto h-full px-gutter-xl flex items-center justify-between gap-gutter-lg">
+      <!-- Right: Brand Logo + Name + Open Status Pill -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <a href="MenuHome.html" class="flex items-center gap-gutter-sm group">
+          <span class="w-9 h-9 rounded-sm bg-primary flex items-center justify-center text-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3C7.5 3 4 6.5 4 11C4 15.8 8.2 19.8 12 21C15.8 19.8 20 15.8 20 11C20 6.5 16.5 3 12 3Z" stroke="currentColor" stroke-width="1.8"></path>
+              <path d="M12 7V15M9 10.5C10.5 12 13.5 12 15 10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface whitespace-nowrap" data-design-text-token="title-lg">آشپزخانه تنور</span>
+        </a>
+
+        <!-- COMPONENT: badge-status-open -->
+        <span data-component-id="badge-status-open" data-component-type="badge" data-component-variant="success" role="status" class="hidden xl:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-soft text-on-success-soft font-label text-label-sm whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm">باز است · آماده تحویل</span>
+        </span>
+      </div>
+
+      <!-- Center/Right: Category Jump Links -->
+      <nav aria-label="دسترسی سریع منو" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#hero-special" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-md">پیشنهاد سرآشپز</a>
+        <a href="#menu-grid" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-md">غذاهای اصلی</a>
+        <a href="#menu-grid" data-filter-jump="salad" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-md">پیش‌غذا و سالاد</a>
+        <a href="#menu-grid" data-filter-jump="drink" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-md">نوشیدنی و دسر</a>
+      </nav>
+
+      <!-- Left: Search Input + Order Mode Toggle + Delivery Address Pill -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- Search -->
+        <label class="relative hidden md:flex items-center w-52 xl:w-60">
+          <span class="material-symbols-outlined text-on-surface-subtle text-lg absolute right-2.5 pointer-events-none" aria-hidden="true">search</span>
+          <input id="menu-search" type="search" placeholder="جستجوی غذا یا مواد اولیه..." class="w-full rounded-sm bg-surface-subtle border border-outline-variant pr-9 pl-gutter-sm py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-subtle focus:border-primary focus:ring-1 focus:ring-primary focus:bg-surface transition-colors duration-state-change">
+        </label>
+
+        <!-- Order Mode Toggle -->
+        <div role="tablist" aria-label="حالت تحویل سفارش" class="inline-flex items-center p-1 rounded-sm bg-surface-subtle border border-outline-variant gap-1">
+          <button type="button" role="tab" aria-selected="true" data-mode="delivery" class="mode-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-xs bg-surface border border-outline-variant text-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">two_wheeler</span>
+            <span data-design-text-token="label-sm">ارسال با پیک</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-mode="pickup" class="mode-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-xs text-on-surface-muted hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-sm">تحویل حضوری یا میز</span>
+          </button>
+        </div>
+
+        <!-- Delivery Address Pill -->
+        <a href="../checkout/Checkout.html" class="hidden xl:inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-surface-subtle border border-outline-variant text-on-surface hover:border-outline transition-colors duration-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-primary text-base" aria-hidden="true">location_on</span>
+          <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">تهران، شهرک شهدای ایرانیت · حدود ۳۵ دقیقه</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Asymmetric Workspace: Menu Area (Right in RTL) + Live Order Bag (Left in RTL) -->
+  <div class="max-w-[1440px] w-full mx-auto px-gutter-xl py-gutter-xl flex-1 flex flex-col lg:flex-row items-start gap-gutter-xl">
+
+    <!-- Right Column (Main Menu Content) -->
+    <main class="flex-1 min-w-0 w-full flex flex-col gap-gutter-xl">
+
+      <!-- Split Hero Banner -->
+      <section id="hero-special" class="bg-surface border border-outline-variant rounded-md overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-7 p-gutter-xl flex flex-col justify-between gap-gutter-lg bg-surface-subtle">
+          <div class="flex flex-col items-start gap-gutter-md">
+            <span class="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">local_fire_department</span>
+              منوی ویژه امروز
+            </span>
+            <h1 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              طعم اصیل و تازه، آماده ارسال در کمتر از ۴۰ دقیقه
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-muted text-pretty max-w-prose" data-design-text-token="body-lg">
+              تهیه‌شده با گوشت تازه کشتار روز، برنج هاشمی گیلان و زعفران قائنات؛ پخته‌شده در لحظه سفارش با بسته‌بندی سه‌لایه حفظ دما تا درب منزل شما.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- COMPONENT: button-primary -->
+            <a href="#menu-grid" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">مشاهده منوی کامل</span>
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_downward</span>
+            </a>
+            <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-surface border border-outline-variant">
+              <span class="material-symbols-outlined text-warning text-base" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">۴.۹ امتیاز از ۱,۲۴۰ سفارش</span>
+            </div>
+          </div>
+        </div>
+        <div class="md:col-span-5 relative min-h-[260px] md:min-h-full bg-surface-canvas border-t md:border-t-0 md:border-r border-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA86y6FJNyblVp5NjIw7MNSQUufwa65cF9WnePofyoa5M68jeWZZTGE2qbUHvqGBJVtmRc_7Q4PxGIrAshnhn1J2smAkIzJXIKDO30AdTh3q3aZWB3UeBAyqtAr9hPkXYGV26tQ-pWEbBwhVUxct5P25fSj9zeoYLY9WZd4aUI3Tvc33kB_cVVEuyNLcgiel9ZIsOQZkzBpKbK4MXEXhOW5hEQCPezv6acd0zeMZRQpyumwCojpuOBfHgtXyw" alt="سینی کباب کوبیده زعفرانی با برنج ایرانی، سبزی خوردن و زیتون پرورده" class="w-full h-full object-cover" data-stitch-original-src="c48b81e6d3d36035===../../images/hero_persian_feast.jpg">
+        </div>
+      </section>
+
+      <!-- Interactive Category Tabs Strip -->
+      <section aria-label="فیلتر دسته‌بندی غذاها" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+            <div role="tablist" aria-label="دسته‌بندی منوی آشپزخانه تنور" class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" role="tab" aria-selected="true" data-cat="all" class="cat-tab px-gutter-lg py-gutter-sm rounded-full bg-on-surface text-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">همه آیتم‌ها</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-cat="stew" class="cat-tab px-gutter-lg py-gutter-sm rounded-full bg-surface border border-outline-variant text-on-surface-muted hover:border-outline hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">پلو و خورشت</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-cat="burger" class="cat-tab px-gutter-lg py-gutter-sm rounded-full bg-surface border border-outline-variant text-on-surface-muted hover:border-outline hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">برگر و ساندویچ</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-cat="pasta" class="cat-tab px-gutter-lg py-gutter-sm rounded-full bg-surface border border-outline-variant text-on-surface-muted hover:border-outline hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">پاستا و گریل</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-cat="salad" class="cat-tab px-gutter-lg py-gutter-sm rounded-full bg-surface border border-outline-variant text-on-surface-muted hover:border-outline hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">پیش‌غذا و سالاد</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-cat="drink" class="cat-tab px-gutter-lg py-gutter-sm rounded-full bg-surface border border-outline-variant text-on-surface-muted hover:border-outline hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">نوشیدنی و دسر</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Header -->
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">منوی منتخب امروز</h2>
+          <span id="visible-count" class="font-label text-label-sm text-on-surface-subtle tabular-nums" data-design-text-token="label-sm">۶ آیتم موجود</span>
+        </div>
+
+        <!-- 2-Column Dish Cards Grid -->
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Dish 1: چلوکباب کوبیده زعفرانی مخصوص -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="stew" data-dish-id="koobideh" data-price="485000" class="dish-card bg-surface border border-outline-variant rounded-md p-gutter-md flex gap-gutter-md hover:border-outline transition-colors duration-state-change">
+            <a href="../dish-detail/DishDetail.html" class="relative w-32 h-32 shrink-0 rounded-sm overflow-hidden bg-surface-subtle border border-outline-variant block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpQ2BuuHNpwYpHX47z8Ubmj5LsAH3UY4jdkvIfvqTvqrD2tkgK93oRn5y3H7LSh_W3gGqrCg-Rq3Q9laPxapCWH1D1biuEIrmR8Duw8aUWKQhDv9GyO5uXZBeTSv8W5UFVDoW0YhcoAZdVhXqYYr2aJun3YQG3hXA6bAp9s40mThdhTeZgtaY_vGokwJqX9OOl0J-LaL9kAMAissEycw_SCfsxBMKxZfJKORdI6tZUmzC3jJSXIQ" alt="چلوکباب کوبیده زعفرانی مخصوص" class="w-full h-full object-cover" data-stitch-original-src="9cbd4e5f89763627===../../images/dish_koobideh.jpg">
+              <span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-xs bg-warning-soft text-on-warning-soft font-label text-label-sm" data-design-text-token="label-sm">پرفروش</span>
+            </a>
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <a href="../dish-detail/DishDetail.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="title-md">
+                  چلوکباب کوبیده زعفرانی مخصوص
+                </a>
+                <p class="font-body text-body-sm text-on-surface-muted line-clamp-2" data-design-text-token="body-sm">
+                  دو سیخ گوشت گوسفندی تازه، برنج ایرانی، گوجه کبابی، سماق و ریحان
+                </p>
+                <div class="flex items-center gap-1.5 font-label text-label-sm text-on-surface-subtle tabular-nums mt-0.5">
+                  <span class="text-warning" aria-hidden="true">★</span>
+                  <span data-design-text-token="label-sm">۴.۹ · ۲۵ دقیقه</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">۴۸۵,۰۰۰ تومان</span>
+                <!-- Stepper (In Cart: 1) -->
+                <div class="inline-flex items-center rounded-sm border border-primary/30 bg-primary-soft p-0.5 gap-1">
+                  <button type="button" aria-label="کاهش تعداد" data-action="dec" class="w-7 h-7 rounded-xs bg-surface text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">remove</span>
+                  </button>
+                  <span class="qty-val w-6 text-center font-label text-label-md text-on-primary-soft tabular-nums" data-design-text-token="label-md">۱</span>
+                  <button type="button" aria-label="افزایش تعداد" data-action="inc" class="w-7 h-7 rounded-xs bg-surface text-primary border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dish 2: برگر ذغالی دوبل با پنیر چدار -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="burger" data-dish-id="burger" data-price="395000" class="dish-card bg-surface border border-outline-variant rounded-md p-gutter-md flex gap-gutter-md hover:border-outline transition-colors duration-state-change">
+            <a href="../dish-detail/DishDetail.html" class="relative w-32 h-32 shrink-0 rounded-sm overflow-hidden bg-surface-subtle border border-outline-variant block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEvCmPmc8NGavDzBuXEHO7gS8zvyRH0EePok6GK9gAEXMMAxA3HOG7XoXjEvDOC_cN0b2JlFhdRMwnfOo3bjwZ7MWf-dTzChqyDUp9bD-y6LfHb1g5e-klroy4Ndv-MoBWZLxE661tl0Bw7_ax7glySdXT2rWWnegyXAKk7gZpJq8xkcRDyV3ajL-Uay_o4twYjRt0lLqxWwYOBnV1XwY4DIkB0oA0KE1qylqISdZEQYFE4iU" alt="برگر ذغالی دوبل با پنیر چدار" class="w-full h-full object-cover" data-stitch-original-src="2841afee3e821179===../../images/dish_burger.jpg">
+              <span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-xs bg-error-soft text-on-error-soft font-label text-label-sm" data-design-text-token="label-sm">تند ملایم</span>
+            </a>
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <a href="../dish-detail/DishDetail.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="title-md">
+                  برگر ذغالی دوبل با پنیر چدار
+                </a>
+                <p class="font-body text-body-sm text-on-surface-muted line-clamp-2" data-design-text-token="body-sm">
+                  دو برگر دست‌ساز ذغالی، چدار کهنه، پیاز کاراملی و سیب‌زمینی سرخ‌کرده
+                </p>
+                <div class="flex items-center gap-1.5 font-label text-label-sm text-on-surface-subtle tabular-nums mt-0.5">
+                  <span class="text-warning" aria-hidden="true">★</span>
+                  <span data-design-text-token="label-sm">۴.۸ · ۲۲ دقیقه</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">۳۹۵,۰۰۰ تومان</span>
+                <!-- Stepper (In Cart: 2) -->
+                <div class="inline-flex items-center rounded-sm border border-primary/30 bg-primary-soft p-0.5 gap-1">
+                  <button type="button" aria-label="کاهش تعداد" data-action="dec" class="w-7 h-7 rounded-xs bg-surface text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">remove</span>
+                  </button>
+                  <span class="qty-val w-6 text-center font-label text-label-md text-on-primary-soft tabular-nums" data-design-text-token="label-md">۲</span>
+                  <button type="button" aria-label="افزایش تعداد" data-action="inc" class="w-7 h-7 rounded-xs bg-surface text-primary border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dish 3: پاستا آلفردو مرغ و قارچ گریل‌شده -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="pasta" data-dish-id="alfredo" data-price="375000" class="dish-card bg-surface border border-outline-variant rounded-md p-gutter-md flex gap-gutter-md hover:border-outline transition-colors duration-state-change">
+            <a href="../dish-detail/DishDetail.html" class="relative w-32 h-32 shrink-0 rounded-sm overflow-hidden bg-surface-subtle border border-outline-variant block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQvDajr3aEYayTFGneZDfEzWPMWOOb-i0DgP4GboW6BsDe0TV-kGcnjx2srq4ceFQB8gJEprtcMHAWb0tOwwLfvfGRd3H5-fx1QluY2GUXgFBVq5uc36btwCcqE_CJnCARjM7eK6DNjI1PBJDnKHhIbAnpdpEuNOybF8wvA2pS9h-UlIITDtj3rfIfrRlQ4pm8DAUCkUH1_Mnn3tr3p_mQNUAy7QxGUz6DnPFRjCdLi4Ob74o" alt="پاستا آلفردو مرغ و قارچ گریل‌شده" class="w-full h-full object-cover" data-stitch-original-src="9c0b43fb2417b649===../../images/dish_alfredo.jpg">
+            </a>
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <a href="../dish-detail/DishDetail.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="title-md">
+                  پاستا آلفردو مرغ و قارچ گریل‌شده
+                </a>
+                <p class="font-body text-body-sm text-on-surface-muted line-clamp-2" data-design-text-token="body-sm">
+                  فتوچینی تازه، فیله مرغ گریل، قارچ تفت‌داده، سس خامه و پارمسان
+                </p>
+                <div class="flex items-center gap-1.5 font-label text-label-sm text-on-surface-subtle tabular-nums mt-0.5">
+                  <span class="text-warning" aria-hidden="true">★</span>
+                  <span data-design-text-token="label-sm">۴.۷ · ۲۰ دقیقه</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">۳۷۵,۰۰۰ تومان</span>
+                <button type="button" data-action="add" class="px-gutter-lg py-1.5 rounded-sm bg-primary-soft text-on-primary-soft border border-primary/20 font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">+ افزودن</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dish 4: خورشت قیمه بادمجان با سیب‌زمینی خلالی -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="stew" data-dish-id="gheymeh" data-price="365000" class="dish-card bg-surface border border-outline-variant rounded-md p-gutter-md flex gap-gutter-md hover:border-outline transition-colors duration-state-change">
+            <a href="../dish-detail/DishDetail.html" class="relative w-32 h-32 shrink-0 rounded-sm overflow-hidden bg-surface-subtle border border-outline-variant block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrABg0iCvyHge43hYKNzzAwXnSx3RNL9MmYwqadPU3pqCP_NQCaSFaZWRa4wtbdYhkz-UbmnR9qyzekpy0JPtnrCmaWxIerEUFFFyGarj3GL2DYQ3Wi1hf9CtVLaL4JB4yZKwvhFuParSgBfm-Z1evBBbMBNj2VXkDlin0tLlhqtD9yPZ5yGEeaGU_Od1fsCDQmpzC-BHB46UWqaxAdnX6-PZv8I_y4tuQQBOvK4aHqr_93UNRw" alt="خورشت قیمه بادمجان با سیب‌زمینی خلالی" class="w-full h-full object-cover" data-stitch-original-src="be2ccb5ab840db36===../../images/dish_gheymeh.jpg">
+              <span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-xs bg-warning-soft text-on-warning-soft font-label text-label-sm" data-design-text-token="label-sm">پرفروش</span>
+            </a>
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <a href="../dish-detail/DishDetail.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="title-md">
+                  خورشت قیمه بادمجان با سیب‌زمینی خلالی
+                </a>
+                <p class="font-body text-body-sm text-on-surface-muted line-clamp-2" data-design-text-token="body-sm">
+                  لپه و گوشت گوسفندی، بادمجان سرخ‌شده، خلال ترد و برنج زعفرانی
+                </p>
+                <div class="flex items-center gap-1.5 font-label text-label-sm text-on-surface-subtle tabular-nums mt-0.5">
+                  <span class="text-warning" aria-hidden="true">★</span>
+                  <span data-design-text-token="label-sm">۴.۹ · ۳۰ دقیقه</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">۳۶۵,۰۰۰ تومان</span>
+                <button type="button" data-action="add" class="px-gutter-lg py-1.5 rounded-sm bg-primary-soft text-on-primary-soft border border-primary/20 font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">+ افزودن</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dish 5: سالاد سزار گریل با سس مخصوص -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="salad" data-dish-id="caesar" data-price="295000" class="dish-card bg-surface border border-outline-variant rounded-md p-gutter-md flex gap-gutter-md hover:border-outline transition-colors duration-state-change">
+            <a href="../dish-detail/DishDetail.html" class="relative w-32 h-32 shrink-0 rounded-sm overflow-hidden bg-surface-subtle border border-outline-variant block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7rw28ql53B2wU-wxy4V_weZEcRUphbKZaRRgZv9C87AbuL1FbPPJxWIs8eK_MPKzZMxm5xrnCPnBMup9R6JjsP7TkFpIieRi-ZQWKx0zCrghmBGJkZCfMpPQgiowFLeNPR9vXPKrN3PD4gDbF2ZsLePQI_fozhR3Mu3vBI9H1xdVV3llDUGL6Gd0LFYwO2Sxi-8St2cxAt4uR6zv7DgRkKwQ6Pd2ZYFNL-bFH15gFqnABrgA" alt="سالاد سزار گریل با سس مخصوص" class="w-full h-full object-cover" data-stitch-original-src="99a16da67b3aee26===../../images/dish_caesar.jpg">
+            </a>
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <a href="../dish-detail/DishDetail.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="title-md">
+                  سالاد سزار گریل با سس مخصوص
+                </a>
+                <p class="font-body text-body-sm text-on-surface-muted line-clamp-2" data-design-text-token="body-sm">
+                  کاهو رسمی تازه، فیله مرغ گریل، نان کروتان سیر، پارمسان و سس دست‌ساز
+                </p>
+                <div class="flex items-center gap-1.5 font-label text-label-sm text-on-surface-subtle tabular-nums mt-0.5">
+                  <span class="text-warning" aria-hidden="true">★</span>
+                  <span data-design-text-token="label-sm">۴.۸ · ۱۵ دقیقه</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">۲۹۵,۰۰۰ تومان</span>
+                <button type="button" data-action="add" class="px-gutter-lg py-1.5 rounded-sm bg-primary-soft text-on-primary-soft border border-primary/20 font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">+ افزودن</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dish 6: لیموناد نعناع تازه و یخ -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="drink" data-dish-id="lemonade" data-price="95000" class="dish-card bg-surface border border-outline-variant rounded-md p-gutter-md flex gap-gutter-md hover:border-outline transition-colors duration-state-change">
+            <a href="../dish-detail/DishDetail.html" class="relative w-32 h-32 shrink-0 rounded-sm overflow-hidden bg-surface-subtle border border-outline-variant block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCghMfrOsbEUUcHJBcutXJTB-vkPLtkHFpvDaWyHmZHxUPXgIsB-vM7GQEaTEUEeiTeo7KNi-sbBhtIJPonsmCP2q9fAagT5kVfis4CoD58kfRFv7QixApyNjTb1x5WZ5osmXElb9Dgu_fsAzRfYDTDdGzeUiV5R48mugJ6hLlbSW9KqlyZjwcRmcFhg6NZT4UvImmfsgmNzzxkEgLBOCoBfnce2rkUgW2zbawIIWZKUhRkN920hA" alt="لیموناد نعناع تازه و یخ" class="w-full h-full object-cover" data-stitch-original-src="c05c29f35137d484===../../images/dish_lemonade.jpg">
+              <span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-xs bg-success-soft text-on-success-soft font-label text-label-sm" data-design-text-token="label-sm">گیاهی</span>
+            </a>
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <a href="../dish-detail/DishDetail.html" class="font-title text-title-md text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="title-md">
+                  لیموناد نعناع تازه و یخ
+                </a>
+                <p class="font-body text-body-sm text-on-surface-muted line-clamp-2" data-design-text-token="body-sm">
+                  عصاره لیموترش تازه، برگ نعناع معطر، شربت نیشکر و یخ خردشده
+                </p>
+                <div class="flex items-center gap-1.5 font-label text-label-sm text-on-surface-subtle tabular-nums mt-0.5">
+                  <span class="text-warning" aria-hidden="true">★</span>
+                  <span data-design-text-token="label-sm">۴.۹ · ۱۰ دقیقه</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant gap-gutter-sm">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">۹۵,۰۰۰ تومان</span>
+                <button type="button" data-action="add" class="px-gutter-lg py-1.5 rounded-sm bg-primary-soft text-on-primary-soft border border-primary/20 font-label text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">+ افزودن</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Left Column: Docked Live Order Bag (~360px width in RTL) -->
+    <aside aria-label="سبد سفارش شما" class="w-full lg:w-[360px] shrink-0 lg:sticky lg:top-[92px] bg-surface border border-outline-variant rounded-md flex flex-col overflow-hidden">
+      <!-- Bag Header -->
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface-subtle flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-xl" aria-hidden="true">shopping_bag</span>
+          <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">سبد سفارش شما</h2>
+        </div>
+        <!-- COMPONENT: badge-numeric -->
+        <span id="bag-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-gutter-md py-1 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm tabular-nums">
+          <span data-design-text-token="label-sm">۳ قلم</span>
+        </span>
+      </div>
+
+      <!-- Selected Items List -->
+      <div id="bag-items" class="p-gutter-lg flex flex-col gap-gutter-md divide-y divide-outline-variant">
+        <!-- Item 1 -->
+        <div class="flex flex-col gap-1.5 pt-0">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">چلوکباب کوبیده زعفرانی</span>
+              <span class="font-body text-body-sm text-on-surface-subtle" data-design-text-token="body-sm">برنج ایرانی · سماق و ریحان جدا</span>
+            </div>
+            <span class="font-label text-label-md text-on-surface tabular-nums shrink-0" data-design-text-token="label-md">۴۸۵,۰۰۰ تومان</span>
+          </div>
+          <div class="flex items-center justify-between mt-1">
+            <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">تعداد: ×۱</span>
+            <a href="../dish-detail/DishDetail.html" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">ویرایش مخلفات</a>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="flex flex-col gap-1.5 pt-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">برگر ذغالی دوبل</span>
+              <span class="font-body text-body-sm text-on-surface-subtle" data-design-text-token="body-sm">بدون پیاز · سیب‌زمینی اضافه</span>
+            </div>
+            <span class="font-label text-label-md text-on-surface tabular-nums shrink-0" data-design-text-token="label-md">۷۹۰,۰۰۰ تومان</span>
+          </div>
+          <div class="flex items-center justify-between mt-1">
+            <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">تعداد: ×۲</span>
+            <a href="../dish-detail/DishDetail.html" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">ویرایش مخلفات</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cross-sell Sides -->
+      <div class="px-gutter-lg pb-gutter-md flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">پیشنهاد سرآشپز کنار غذا</span>
+        <div class="grid grid-cols-1 gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm p-2 rounded-sm bg-surface-subtle border border-outline-variant">
+            <div class="flex items-center gap-2 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkhAy3y6chjAfelJZNo4kYgnrhRaJ4D0x3L2SaaQHu7FfP-sxLRkjjiHI2V8nAhv03gq_lzW9Nk34dWwqAIvd_ExtuF53YQ2Dlb0kGGXUvNRHRvob77VgnsLHIGN7uZQyaD3g9wMrXDVOO30ScMOpKe8uAINW2QgbYcPOsKV01jIjrTrR5j5TCqYOjkwLun9UsZCoFNCDUnTJo6e5lkHPigWtJ8WMgDsIFdwamARofHHO3nDu7" alt="زیتون پرورده گیلانی" class="w-9 h-9 rounded-xs object-cover shrink-0" data-stitch-original-src="ed1c737dab4bc38f===../../images/side_zeytoon.jpg">
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-sm text-on-surface truncate" data-design-text-token="label-sm">زیتون پرورده گیلانی</span>
+                <span class="font-body text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">۶۵,۰۰۰ تومان</span>
+              </div>
+            </div>
+            <button type="button" data-upsell-id="zeytoon" data-upsell-title="زیتون پرورده گیلانی" data-upsell-price="65000" class="upsell-add px-2.5 py-1 rounded-xs bg-surface border border-outline-variant text-primary font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change shrink-0">
+              + افزودن
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm p-2 rounded-sm bg-surface-subtle border border-outline-variant">
+            <div class="flex items-center gap-2 min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7Gew-UMo2eshBSIZ_zofPWLFtOHON3frHE32Gh1lcQ5114d8-kKj0lO2J6_QWC1bZAlsOm1eQGBay-yHw4deWJiFYNYPUmMhFN1myUHUYZnyVnUM5ZrTKEiq6vb1kKmImhmP4uU7oCKgvKHiL05IfSBi0oCfvzHcqLz02ErW8ZqAmFGvFvQ3fteWB3nN17cPuoEIcp-khUFX89nZZUPDMqzcEmxLs9HzxmN1IeLF4V9Qi6A" alt="دوغ محلی نعناع" class="w-9 h-9 rounded-xs object-cover shrink-0" data-stitch-original-src="1bdb90fb57e85a22===../../images/side_doogh.jpg">
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-sm text-on-surface truncate" data-design-text-token="label-sm">دوغ محلی نعناع</span>
+                <span class="font-body text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">۴۵,۰۰۰ تومان</span>
+              </div>
+            </div>
+            <button type="button" data-upsell-id="doogh" data-upsell-title="دوغ محلی نعناع" data-upsell-price="45000" class="upsell-add px-2.5 py-1 rounded-xs bg-surface border border-outline-variant text-primary font-label text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-state-change shrink-0">
+              + افزودن
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Note Input -->
+      <div class="px-gutter-lg pb-gutter-lg">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">یادداشت سفارش</span>
+          <input type="text" placeholder="توضیحات آشپز یا پیک (مثلاً: زنگ واحد را بزنید)..." class="w-full rounded-sm bg-surface-subtle border border-outline-variant px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface placeholder:text-on-surface-subtle focus:border-primary focus:ring-1 focus:ring-primary focus:bg-surface transition-colors duration-state-change">
+        </label>
+      </div>
+
+      <!-- Cost Breakdown & Checkout CTA -->
+      <div class="p-gutter-lg bg-surface-subtle border-t border-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between text-body-sm text-on-surface-muted tabular-nums">
+            <span data-design-text-token="body-sm">جمع غذاها</span>
+            <span id="bag-subtotal" data-design-text-token="body-sm">۱,۲۷۵,۰۰۰ تومان</span>
+          </div>
+          <div class="flex items-center justify-between text-body-sm text-on-surface-muted tabular-nums">
+            <span data-design-text-token="body-sm">بسته‌بندی و پیک</span>
+            <span data-design-text-token="body-sm">۴۵,۰۰۰ تومان</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant font-title text-title-md text-on-surface tabular-nums">
+            <span data-design-text-token="title-md">مبلغ قابل پرداخت</span>
+            <span id="bag-total" class="text-primary" data-design-text-token="title-md">۱,۳۲۰,۰۰۰ تومان</span>
+          </div>
+        </div>
+
+        <!-- Full-width Primary CTA -->
+        <a href="../checkout/Checkout.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">ثبت و پرداخت سفارش</span>
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
+        </a>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    // Interactive category filtering, search, order mode toggle, and live order bag state
+    (function () {
+      const catTabs = document.querySelectorAll('.cat-tab');
+      const cards = document.querySelectorAll('.dish-card');
+      const searchInput = document.getElementById('menu-search');
+      const visibleCount = document.getElementById('visible-count');
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      const bagItemsEl = document.getElementById('bag-items');
+      const bagBadgeEl = document.getElementById('bag-count-badge');
+      const bagSubtotalEl = document.getElementById('bag-subtotal');
+      const bagTotalEl = document.getElementById('bag-total');
+      const deliveryFee = 45000;
+
+      const toPersianDigits = (n) => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      const formatToman = (num) => toPersianDigits(num.toLocaleString('en-US')) + ' تومان';
+
+      const cart = {
+        koobideh: { title: 'چلوکباب کوبیده زعفرانی', note: 'برنج ایرانی · سماق و ریحان جدا', price: 485000, qty: 1 },
+        burger: { title: 'برگر ذغالی دوبل', note: 'بدون پیاز · سیب‌زمینی اضافه', price: 395000, qty: 2 }
+      };
+
+      function renderBag() {
+        const entries = Object.entries(cart).filter(([, item]) => item.qty > 0);
+        let totalQty = 0;
+        let subtotal = 0;
+        bagItemsEl.innerHTML = '';
+
+        entries.forEach(([id, item], idx) => {
+          totalQty += item.qty;
+          subtotal += item.price * item.qty;
+          const row = document.createElement('div');
+          row.className = 'flex flex-col gap-1.5 ' + (idx === 0 ? 'pt-0' : 'pt-gutter-md');
+          row.innerHTML = `
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-title text-label-lg text-on-surface" data-design-text-token="label-lg">${item.title}</span>
+                <span class="font-body text-body-sm text-on-surface-subtle" data-design-text-token="body-sm">${item.note}</span>
+              </div>
+              <span class="font-label text-label-md text-on-surface tabular-nums shrink-0" data-design-text-token="label-md">${formatToman(item.price * item.qty)}</span>
+            </div>
+            <div class="flex items-center justify-between mt-1">
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">تعداد: ×${toPersianDigits(item.qty)}</span>
+              <a href="../dish-detail/DishDetail.html" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">ویرایش مخلفات</a>
+            </div>
+          `;
+          bagItemsEl.appendChild(row);
+        });
+
+        if (bagBadgeEl) bagBadgeEl.querySelector('span').textContent = toPersianDigits(totalQty) + ' قلم';
+        if (bagSubtotalEl) bagSubtotalEl.textContent = formatToman(subtotal);
+        if (bagTotalEl) bagTotalEl.textContent = formatToman(subtotal > 0 ? subtotal + deliveryFee : 0);
+      }
+
+      cards.forEach(card => {
+        const id = card.dataset.dishId;
+        const price = Number(card.dataset.price);
+        const title = card.querySelector('a.font-title')?.textContent?.trim() || '';
+        const incBtn = card.querySelector('[data-action="inc"]');
+        const decBtn = card.querySelector('[data-action="dec"]');
+        const addBtn = card.querySelector('[data-action="add"]');
+        const qtyEl = card.querySelector('.qty-val');
+
+        if (incBtn) {
+          incBtn.addEventListener('click', () => {
+            if (!cart[id]) cart[id] = { title, note: 'آماده‌سازی استاندارد سرآشپز', price, qty: 0 };
+            cart[id].qty += 1;
+            if (qtyEl) qtyEl.textContent = toPersianDigits(cart[id].qty);
+            renderBag();
+          });
+        }
+        if (decBtn) {
+          decBtn.addEventListener('click', () => {
+            if (cart[id] && cart[id].qty > 0) {
+              cart[id].qty -= 1;
+              if (qtyEl) qtyEl.textContent = toPersianDigits(cart[id].qty);
+              renderBag();
+            }
+          });
+        }
+        if (addBtn) {
+          addBtn.addEventListener('click', () => {
+            if (!cart[id]) cart[id] = { title, note: 'آماده‌سازی استاندارد سرآشپز', price, qty: 0 };
+            cart[id].qty += 1;
+            renderBag();
+          });
+        }
+      });
+
+      document.querySelectorAll('.upsell-add').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.upsellId;
+          const title = btn.dataset.upsellTitle;
+          const price = Number(btn.dataset.upsellPrice);
+          if (!cart[id]) cart[id] = { title, note: 'مخلفات کنار غذا', price, qty: 0 };
+          cart[id].qty += 1;
+          renderBag();
+        });
+      });
+
+      let activeCat = 'all';
+
+      function filterMenu() {
+        const q = (searchInput && searchInput.value ? searchInput.value : '').trim();
+        let count = 0;
+        cards.forEach(card => {
+          const cat = card.dataset.category;
+          const text = card.textContent || '';
+          const matchCat = activeCat === 'all' || cat === activeCat;
+          const matchQuery = !q || text.includes(q);
+          if (matchCat && matchQuery) {
+            card.classList.remove('hidden');
+            count++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        if (visibleCount) {
+          visibleCount.textContent = toPersianDigits(count) + ' آیتم موجود';
+        }
+      }
+
+      catTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeCat = tab.dataset.cat;
+          catTabs.forEach(t => {
+            const isSel = t === tab;
+            t.setAttribute('aria-selected', String(isSel));
+            if (isSel) {
+              t.className = 'cat-tab px-gutter-lg py-gutter-sm rounded-full bg-on-surface text-surface font-label text-label-lg transition-colors duration-state-change';
+            } else {
+              t.className = 'cat-tab px-gutter-lg py-gutter-sm rounded-full bg-surface border border-outline-variant text-on-surface-muted hover:border-outline hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+            }
+          });
+          filterMenu();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterMenu);
+      }
+
+      modeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          modeBtns.forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            if (active) {
+              b.className = 'mode-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-xs bg-surface border border-outline-variant text-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change';
+            } else {
+              b.className = 'mode-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-xs text-on-surface-muted hover:text-on-surface font-label text-label-sm whitespace-nowrap transition-colors duration-state-change';
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

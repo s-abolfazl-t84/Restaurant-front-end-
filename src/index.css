@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #C2410C;
+  --color-on-primary: #FFFFFF;
+  --color-primary-hover: #9A3412;
+  --color-primary-soft: #FFF7ED;
+  --color-on-primary-soft: #9A3412;
+
+  --color-surface: #FFFFFF;
+  --color-on-surface: #0F172A;
+  --color-surface-canvas: #FAF7F2;
+  --color-surface-subtle: #F8FAFC;
+  --color-on-surface-muted: #475569;
+  --color-on-surface-subtle: #64748B;
+
+  --color-outline: #CBD5E1;
+  --color-outline-variant: #E2E8F0;
+
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-success-soft: #DCFCE7;
+  --color-on-success-soft: #166534;
+
+  --color-warning: #B45309;
+  --color-warning-soft: #FEF3C7;
+  --color-on-warning-soft: #92400E;
+
+  --color-error: #B91C1C;
+  --color-on-error: #FFFFFF;
+  --color-error-soft: #FEE2E2;
+  --color-on-error-soft: #991B1B;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 32px;
+  --spacing-page-margin: 32px;
+
+  --font-display: "Vazirmatn", sans-serif;
+  --font-headline: "Vazirmatn", sans-serif;
+  --font-title: "Vazirmatn", sans-serif;
+  --font-body: "Vazirmatn", sans-serif;
+  --font-label: "Vazirmatn", sans-serif;
+
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 48px;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 34px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 30px;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--font-weight: 700;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 700;
+
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--font-weight: 500;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Vazirmatn", sans-serif;
+  }
+
+  button:not(:disabled),
+  a[href],
+  label[for],
+  input[type="radio"],
+  input[type="checkbox"] {
+    cursor: pointer;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

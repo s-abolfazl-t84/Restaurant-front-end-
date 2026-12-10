@@ -1,11 +1,34 @@
-<div align="center">
+# آشپزخانه تنور | Tanoor Kitchen
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+یک وب‌اپلیکیشن فروشگاهی سفارش آنلاین غذا با رابط کاربری راست‌به‌چپ (RTL)، طراحی‌شده با React، TypeScript و Tailwind CSS v4.
 
-  <h1>Built with AI Studio</h2>
+## امکانات
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **صفحه اصلی منو (Menu Home):** فیلتر دسته‌بندی غذاها، جستجوی آنی، تغییر حالت ارسال (پیک اختصاصی / تحویل حضوری) و سبد خرید زنده با پیشنهادهای کنار غذا.
+- **جزئیات و شخصی‌سازی غذا (Dish Detail):** انتخاب گزینه‌های الزامی و اختیاری (نوع برنج، مخلفات و دورچین)، ثبت توضیحات سرآشپز و محاسبه لحظه‌ای قیمت.
+- **تکمیل سفارش و پرداخت (Checkout):** مدیریت و افزودن آدرس تحویل، انتخاب بازه زمانی، انتخاب روش پرداخت (درگاه بانکی، کیف پول، پرداخت در محل) و اعمال کد تخفیف (`TANOOR10` و `TANOOR50`).
+- **پیگیری زنده سفارش (Order Tracking):** نمایش وضعیت ۴ مرحله‌ای آماده‌سازی، نقشه شماتیک مسیر پیک، اطلاعات پیک و پشتیبانی همراه با فاکتور نهایی.
+- **ذخیره‌سازی محلی:** حفظ وضعیت سبد خرید، آدرس‌ها و سفارش فعال در `localStorage` و پشتیبانی از ناوبری تاریخچه مرورگر با Hash Routing.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## پیش‌نیازها و اجرا
 
-</div>
+```bash
+npm install
+npm run dev
+```
+
+برنامه روی پورت `3000` در دسترس خواهد بود.
+
+## ساخت نسخه نهایی و انتشار در GitHub Pages
+
+پروژه با تنظیم `base: './'` در `vite.config.ts` و فایل `.github/workflows/deploy.yml` برای انتشار مستقیم روی **GitHub Pages** آماده شده است:
+
+1. پروژه را روی شاخه `main` در گیت‌هاب پوش کنید.
+2. در مخزن گیت‌هاب به مسیر **Settings → Pages** بروید.
+3. در بخش **Build and deployment** گزینه **Source** را روی **GitHub Actions** قرار دهید.
+4. پس از اتمام اجرای ورک‌فلو، نسخه استاتیک برنامه بدون نیاز به سرور بک‌اند یا Vercel منتشر می‌شود.
+
+```bash
+npm run lint
+npm run build
+```

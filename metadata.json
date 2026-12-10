@@ -1,0 +1,6 @@
+{
+  "name": "آشپزخانه تنور",
+  "description": "منو و سفارش آنلاین غذا، شخصی‌سازی پیشرفته، پرداخت امن و پیگیری زنده پیک در آشپزخانه تنور",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
